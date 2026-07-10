@@ -44,6 +44,10 @@ class BrainViewer {
         // Optimal viewing distance (set after model loads)
         this.optimalDistance = 5;
         
+        // Auto-rotate toggle for multi-axis tumbling
+        this.autoRotateEnabled = false;
+        this.autoRotateBaseDistance = null;
+        
         // Bind methods
         this.animate = this.animate.bind(this);
         this.onWindowResize = this.onWindowResize.bind(this);
@@ -140,19 +144,46 @@ class BrainViewer {
         
         console.log(`Camera positioned at distance: ${distance.toFixed(2)}`);
     }
-    
+
+    setAutoRotate(enabled) {
+        this.autoRotateEnabled = enabled;
+        if (enabled) {
+            const camera = this.sceneManager.camera;
+            const target = this.cameraController.getTarget();
+            this.autoRotateBaseDistance = camera.position.distanceTo(target);
+        }
+    }
+
     animate() {
         requestAnimationFrame(this.animate);
         
-        // Update camera controls
+        if (this.autoRotateEnabled && this.brainModel && this.brainModel.model) {
+            const t = performance.now() * 0.0001;
+
+            // Multi-axis tumble
+            this.brainModel.model.rotation.y += 0.006;
+            this.brainModel.model.rotation.x = Math.sin(t) * 0.4;
+            this.brainModel.model.rotation.z = Math.cos(t * 0.7) * 0.15;
+
+            // Gentle zoom in/out pulse
+            const camera = this.sceneManager.camera;
+            const target = this.cameraController.getTarget();
+            const baseDistance = this.autoRotateBaseDistance || this.optimalDistance;
+            const zoomPulse = 1 + Math.sin(t * 0.5) * 0.15;
+            const direction = camera.position.clone().sub(target).normalize();
+            camera.position.copy(target).add(direction.multiplyScalar(baseDistance * zoomPulse));
+        }
+        
         this.cameraController.update();
         
-        // Update brain model if it has animations
         if (this.brainModel) {
             this.brainModel.update();
         }
-        
-        // Render scene
+
+        if (this.annotationManager) {
+            this.annotationManager.updateMarkerVisibility(this.sceneManager.camera);
+        }
+
         this.sceneManager.render();
     }
     

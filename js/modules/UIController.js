@@ -159,7 +159,27 @@ export class UIController {
             if (this.viewer.gridHelper) this.viewer.gridHelper.setYZGridVisible(e.target.checked);
         });
         this.addChangeListener('autoRotate', (e) => {
-            if (this.viewer.cameraController) this.viewer.cameraController.enableAutoRotate(e.target.checked);
+            if (e.target.checked && this.elements.guidedTour && this.elements.guidedTour.checked) {
+                this.elements.guidedTour.checked = false;
+                if (this.viewer.annotationManager) this.viewer.annotationManager.stopTour();
+            }
+            this.viewer.setAutoRotate(e.target.checked);
+            if (this.viewer.annotationManager) {
+                this.viewer.annotationManager.setMarkersFaded(e.target.checked);
+            }
+        });
+
+        this.addChangeListener('guidedTour', (e) => {
+            if (e.target.checked) {
+                if (this.elements.autoRotate && this.elements.autoRotate.checked) {
+                    this.elements.autoRotate.checked = false;
+                    this.viewer.setAutoRotate(false);
+                    if (this.viewer.annotationManager) this.viewer.annotationManager.setMarkersFaded(false);
+                }
+                if (this.viewer.annotationManager) this.viewer.annotationManager.startTour(3000);
+            } else {
+                if (this.viewer.annotationManager) this.viewer.annotationManager.stopTour();
+            }
         });
         this.addChangeListener('showWireframe', (e) => this.handleWireframeToggle(e.target.checked));
         this.addChangeListener('showBoundingBox', (e) => this.handleBoundingBoxToggle(e.target.checked));
