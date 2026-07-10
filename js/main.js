@@ -16,6 +16,7 @@ import { LightingManager } from './modules/LightingManager.js';
 import { MaterialManager } from './modules/MaterialManager.js';
 import { GridHelper } from './modules/GridHelper.js';
 import { UIController } from './modules/UIController.js';
+import { AnnotationManager } from './modules/AnnotationManager.js';
 
 class BrainViewer {
     constructor() {
@@ -72,6 +73,9 @@ class BrainViewer {
             // Store original scale and materials for reset functionality
             this.uiController.setOriginalScale(this.brainModel.model.scale.x);
             this.uiController.storeOriginalMaterials();
+            this.annotationManager = new AnnotationManager(this.cameraController, this.sceneManager.scene, this.brainModel.model);
+            this.annotationManager.initUI();
+            this.annotationManager.initMarkers();
             
             // Update model info display
             const scaleInfo = this.gridHelper.getScaleInfo(modelRadius * 2);

@@ -110,10 +110,52 @@ export class CameraController {
         this.controls.update();
     }
     
-    // Extension point for camera animations
+    /**
+     * Smoothly animate the camera to a new position and look-at target.
+     * Used by the annotation system to "fly" the camera to a labeled region.
+     * @param {THREE.Vector3|Object} targetPosition - Where the camera should end up
+     * @param {THREE.Vector3|Object} targetLookAt - What point the camera should look at
+     * @param {number} duration - Animation duration in milliseconds
+     */
     animateCameraTo(targetPosition, targetLookAt, duration = 1000) {
-        // Future: Implement smooth camera transitions using GSAP or Tween.js
-        console.log('Camera animation to be implemented');
+        const startPosition = this.camera.position.clone();
+        const startTarget = this.controls.target.clone();
+
+        const endPosition = targetPosition.isVector3
+            ? targetPosition
+            : new THREE.Vector3(targetPosition.x, targetPosition.y, targetPosition.z);
+
+        const endTarget = targetLookAt.isVector3
+            ? targetLookAt
+            : new THREE.Vector3(targetLookAt.x, targetLookAt.y, targetLookAt.z);
+
+        const startTime = performance.now();
+
+        // Disable user drag/zoom input while animating so it doesn't fight the transition
+        this.controls.enabled = false;
+
+        const easeInOutCubic = (t) => t < 0.5
+            ? 4 * t * t * t
+            : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        const step = (now) => {
+            const elapsed = now - startTime;
+            const t = Math.min(elapsed / duration, 1);
+            const eased = easeInOutCubic(t);
+
+            this.camera.position.lerpVectors(startPosition, endPosition, eased);
+            this.controls.target.lerpVectors(startTarget, endTarget, eased);
+            this.camera.lookAt(this.controls.target);
+            this.controls.update();
+
+            if (t < 1) {
+                requestAnimationFrame(step);
+            } else {
+                this.controls.enabled = true;
+            }
+        };
+
+        requestAnimationFrame(step);
     }
     
     // Extension point for predefined views
