@@ -13,7 +13,10 @@ body {
 #viewer-container {
     width: 100vw;
     height: 100vh;
-    position: relative;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
 }
 
 /* Left Control Panel */
@@ -21,13 +24,43 @@ body {
     position: absolute;
     top: 0;
     left: 0;
-    width: 280px;
+    width: 320px;
     height: 100vh;
-    background: rgba(20, 25, 35, 0.95);
+    background: linear-gradient(180deg, rgba(15, 20, 30, 0.98) 0%, rgba(20, 25, 35, 0.98) 100%);
     color: #fff;
     z-index: 100;
     overflow-y: auto;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.4);
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+}
+
+#control-panel.open {
+    transform: translateX(0);
+}
+
+#toggle-panel {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 101;
+    background: linear-gradient(135deg, rgba(74, 158, 255, 0.9), rgba(100, 180, 255, 0.9));
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
+}
+
+#toggle-panel:hover {
+    background: linear-gradient(135deg, rgba(90, 175, 255, 1), rgba(120, 195, 255, 1));
+    box-shadow: 0 6px 16px rgba(74, 158, 255, 0.4);
+    transform: translateY(-1px);
 }
 
 #control-panel::-webkit-scrollbar {
@@ -44,27 +77,29 @@ body {
 }
 
 .panel-section {
-    padding: 15px 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .nav-links {
-    margin-top: 10px;
+    margin-top: 16px;
 }
 
 .nav-link {
     display: inline-block;
-    color: #6af;
+    color: #7ab8ff;
     text-decoration: none;
-    font-size: 12px;
-    padding: 5px 10px;
-    background: rgba(100, 150, 255, 0.1);
-    border-radius: 4px;
-    transition: background 0.2s;
+    font-size: 13px;
+    padding: 8px 16px;
+    background: rgba(74, 158, 255, 0.12);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    font-weight: 500;
 }
 
 .nav-link:hover {
-    background: rgba(100, 150, 255, 0.25);
+    background: rgba(74, 158, 255, 0.25);
+    transform: translateY(-1px);
 }
 
 .panel-section:last-child {
@@ -72,226 +107,262 @@ body {
 }
 
 .panel-section h2 {
-    font-size: 20px;
-    margin-bottom: 5px;
-    color: #4a9eff;
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #7ab8ff;
+    font-weight: 700;
+    letter-spacing: -0.5px;
 }
 
 .panel-section h3 {
-    font-size: 14px;
+    font-size: 12px;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 12px;
-    color: #888;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+    color: #6a7a8a;
+    font-weight: 600;
 }
 
 .hint {
-    font-size: 11px;
-    color: #666;
-    line-height: 1.5;
+    font-size: 12px;
+    color: #5a6a7a;
+    line-height: 1.6;
+    margin-top: 8px;
 }
 
 /* Control Groups */
 .control-group {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 .control-group label {
     display: block;
-    font-size: 12px;
-    color: #aaa;
-    margin-bottom: 4px;
+    font-size: 13px;
+    color: #9aa8ba;
+    margin-bottom: 8px;
+    font-weight: 500;
 }
 
 .control-group input[type="range"] {
-    width: calc(100% - 50px);
-    height: 4px;
+    width: calc(100% - 55px);
+    height: 5px;
     -webkit-appearance: none;
     appearance: none;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
     outline: none;
     vertical-align: middle;
+    cursor: pointer;
 }
 
 .control-group input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 14px;
-    height: 14px;
-    background: #4a9eff;
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, #4a9eff, #6ab0ff);
     border-radius: 50%;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(74, 158, 255, 0.3);
 }
 
 .control-group input[type="range"]::-webkit-slider-thumb:hover {
-    background: #6ab0ff;
+    background: linear-gradient(135deg, #6ab0ff, #8ac0ff);
+    transform: scale(1.1);
+    box-shadow: 0 3px 8px rgba(74, 158, 255, 0.4);
 }
 
 .value-display {
     display: inline-block;
-    width: 45px;
+    width: 50px;
     text-align: right;
-    font-size: 11px;
-    color: #4a9eff;
+    font-size: 12px;
+    color: #7ab8ff;
     vertical-align: middle;
+    font-weight: 600;
 }
 
 /* Checkbox Groups */
 .checkbox-group {
-    margin-bottom: 8px;
+    margin-bottom: 12px;
 }
 
 .checkbox-group label {
     display: flex;
     align-items: center;
-    font-size: 13px;
-    color: #ccc;
+    font-size: 14px;
+    color: #b0c0d0;
     cursor: pointer;
+    padding: 6px 0;
+    transition: color 0.2s ease;
+}
+
+.checkbox-group label:hover {
+    color: #d0e0f0;
 }
 
 .checkbox-group input[type="checkbox"] {
-    width: 16px;
-    height: 16px;
-    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+    margin-right: 12px;
     accent-color: #4a9eff;
     cursor: pointer;
+    border-radius: 4px;
 }
 
 /* View Buttons */
 .view-buttons {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    gap: 10px;
 }
 
 .view-btn {
-    background: rgba(74, 158, 255, 0.2);
-    color: #4a9eff;
+    background: rgba(74, 158, 255, 0.15);
+    color: #7ab8ff;
     border: 1px solid rgba(74, 158, 255, 0.3);
-    padding: 8px 12px;
-    border-radius: 4px;
+    padding: 10px 14px;
+    border-radius: 6px;
     cursor: pointer;
-    font-size: 12px;
-    font-weight: 500;
-    transition: all 0.2s;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
 }
 
 .view-btn:hover {
-    background: rgba(74, 158, 255, 0.4);
-    border-color: #4a9eff;
+    background: rgba(74, 158, 255, 0.3);
+    border-color: #7ab8ff;
+    color: #8ac8ff;
+    transform: translateY(-1px);
 }
 
 .view-btn:active {
-    transform: scale(0.98);
+    transform: translateY(0);
 }
 
 /* General Buttons */
 button {
-    background: #4a9eff;
+    background: linear-gradient(135deg, #4a9eff, #6ab0ff);
     color: white;
     border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
+    padding: 12px 20px;
+    border-radius: 6px;
     cursor: pointer;
-    font-size: 13px;
-    font-weight: 500;
-    transition: all 0.2s;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
     width: 100%;
+    box-shadow: 0 2px 8px rgba(74, 158, 255, 0.3);
 }
 
 button:hover {
-    background: #6ab0ff;
+    background: linear-gradient(135deg, #6ab0ff, #8ac0ff);
+    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.4);
+    transform: translateY(-1px);
 }
 
 .btn-secondary {
-    background: rgba(255, 255, 255, 0.1);
-    color: #ccc;
-    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #b0c0d0;
+    margin-top: 12px;
+    box-shadow: none;
 }
 
 .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+    color: #d0e0f0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 /* Model Info */
 #model-info {
-    font-size: 12px;
-    color: #888;
-    line-height: 1.6;
+    font-size: 13px;
+    color: #7a8a9a;
+    line-height: 1.7;
 }
 
 #model-info p {
-    margin-bottom: 4px;
+    margin-bottom: 6px;
 }
 
 #model-info .label {
-    color: #666;
+    color: #6a7a8a;
+    font-weight: 500;
 }
 
 #model-info .value {
-    color: #4a9eff;
-    font-family: monospace;
+    color: #7ab8ff;
+    font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+    font-weight: 600;
 }
 
 /* Select Dropdowns */
 .control-select {
     width: 100%;
-    padding: 8px 10px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 4px;
-    color: #fff;
-    font-size: 12px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    color: #e0e8f0;
+    font-size: 14px;
     cursor: pointer;
     outline: none;
-    margin-top: 4px;
+    margin-top: 8px;
+    transition: all 0.2s ease;
 }
 
 .control-select:hover {
-    border-color: rgba(74, 158, 255, 0.5);
+    border-color: rgba(74, 158, 255, 0.4);
+    background: rgba(255, 255, 255, 0.12);
 }
 
 .control-select:focus {
-    border-color: #4a9eff;
+    border-color: #7ab8ff;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.15);
 }
 
 .control-select option {
     background: #1a1f2e;
-    color: #fff;
+    color: #e0e8f0;
 }
 
 /* Color Picker */
 .color-picker {
     width: 100%;
-    height: 32px;
+    height: 40px;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
     background: transparent;
-    margin-top: 4px;
+    margin-top: 8px;
+    transition: transform 0.2s ease;
+}
+
+.color-picker:hover {
+    transform: scale(1.02);
 }
 
 .color-picker::-webkit-color-swatch-wrapper {
-    padding: 2px;
+    padding: 3px;
 }
 
 .color-picker::-webkit-color-swatch {
-    border-radius: 3px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 /* Collapsible Sections */
 .collapsible .section-header {
     cursor: pointer;
     user-select: none;
-    transition: color 0.2s;
+    transition: color 0.2s ease;
+    padding: 4px 0;
 }
 
 .collapsible .section-header:hover {
-    color: #4a9eff;
+    color: #7ab8ff;
 }
 
 .collapsible .section-content {
@@ -318,9 +389,12 @@ button:hover {
     text-align: center;
     color: white;
     z-index: 1000;
-    background: rgba(0, 0, 0, 0.85);
-    padding: 40px;
-    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(15, 20, 30, 0.95), rgba(20, 25, 35, 0.95));
+    padding: 48px 56px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 #loading.hidden {
@@ -328,13 +402,13 @@ button:hover {
 }
 
 .spinner {
-    border: 4px solid rgba(255, 255, 255, 0.2);
-    border-top: 4px solid #4a9eff;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top: 4px solid #7ab8ff;
     border-radius: 50%;
-    width: 50px;
-    height: 50px;
+    width: 56px;
+    height: 56px;
     animation: spin 1s linear infinite;
-    margin: 0 auto 20px;
+    margin: 0 auto 24px;
 }
 
 @keyframes spin {
@@ -344,7 +418,8 @@ button:hover {
 
 #loading p {
     font-size: 16px;
-    color: #ccc;
+    color: #b0c0d0;
+    font-weight: 500;
 }
 
 /* Responsive adjustments */

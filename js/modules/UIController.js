@@ -120,6 +120,16 @@ export class UIController {
     }
     
     initEventListeners() {
+        // Panel toggle
+        const togglePanel = document.getElementById('toggle-panel');
+        const controlPanel = document.getElementById('control-panel');
+        if (togglePanel && controlPanel) {
+            togglePanel.addEventListener('click', () => {
+                controlPanel.classList.toggle('open');
+                togglePanel.textContent = controlPanel.classList.contains('open') ? '✕ Close' : '☰ Controls';
+            });
+        }
+
         // Camera rotation controls
         this.addInputListener('rotationX', () => this.handleRotationChange());
         this.addInputListener('rotationY', () => this.handleRotationChange());
