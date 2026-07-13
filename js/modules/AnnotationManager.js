@@ -25,12 +25,10 @@ export class AnnotationManager {
             {
                 id: 1,
                 label: 'Brainstem',
-                position: { x: 0, y: -6.49, z: 0 },
-                target: { x: 0, y: 0, z: 0 },
-                markerPosition: { x: -0.35, y: -1.29, z: -0.48 },
-                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brain_sagittal_section_stem_highlighted.svg',
-                imageCredit: 'CC BY-SA 3.0, Wikimedia Commons',
-                learnMoreUrl: 'https://en.wikipedia.org/wiki/Brainstem',
+                position: { x: 3.55, y: -1.23, z: -2.40 },
+                target: { x: 0.10, y: 0.19, z: 0.08 },
+                markerPosition: { x: -0.12, y: -1.02, z: -0.40 },
+                imageUrl: 'Isolated_organs_images/brainstem.png',
                 text: 'The brainstem is the lower part of the brain, continuous with the spinal cord. It controls basic life functions like breathing and heart rate.'
             },
             {
@@ -39,9 +37,7 @@ export class AnnotationManager {
                 position: { x: -4.49, y: -0.05, z: 5.10 },
                 target: { x: 0, y: 0, z: 0 },
                 markerPosition: { x: 0.26, y: 0.52, z: 1.41 },
-                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brain-anatomy.jpg',
-                imageCredit: 'Public Domain, Wikimedia Commons',
-                learnMoreUrl: 'https://en.wikipedia.org/wiki/Cerebrum',
+                imageUrl: 'Isolated_organs_images/cerebral_cortex.png',
                 text: 'The cerebral cortex is the outer layer of the brain, responsible for memory, thinking, language, and decision-making.'
             },
             {
@@ -50,9 +46,7 @@ export class AnnotationManager {
                 position: { x: 0.45, y: -1.38, z: 0.70 },
                 target: { x: 0, y: 0, z: 0 },
                 markerPosition: { x: 0.54, y: -0.18, z: 0.55 },
-                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Eye_Diagram_without_text.gif',
-                imageCredit: 'Public Domain, Wikimedia Commons',
-                learnMoreUrl: 'https://simple.wikipedia.org/wiki/Optic_nerve',
+                imageUrl: 'Isolated_organs_images/optic_nerve.png',
                 text: 'The optic nerve carries visual information from the eye to the brain, allowing us to see.'
             },
             {
@@ -61,9 +55,7 @@ export class AnnotationManager {
                 position: { x: 2.01, y: -1.31, z: 1.82 },
                 target: { x: 0, y: 0, z: 0 },
                 markerPosition: { x: 0.08, y: -0.43, z: 0.08 },
-                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Diagram_showing_the_brain_stem_which_includes_the_medulla_oblongata,_the_pons_and_the_midbrain_(2)_CRUK_294.svg',
-                imageCredit: 'CC BY-SA 4.0, Wikimedia Commons',
-                learnMoreUrl: 'https://en.wikipedia.org/wiki/Pons',
+                imageUrl: 'Isolated_organs_images/pons.png',
                 text: 'The pons relays signals between different parts of the brain and plays a role in sleep, breathing, and facial movement.'
             },
             {
@@ -72,9 +64,7 @@ export class AnnotationManager {
                 position: { x: 0.46, y: -1.28, z: 0.76 },
                 target: { x: 0, y: 0, z: 0 },
                 markerPosition: { x: 0.225, y: -0.153, z: 0.284 },
-                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Illu_pituitary_pineal_glands.jpg',
-                imageCredit: 'Public Domain, Wikimedia Commons',
-                learnMoreUrl: 'https://en.wikipedia.org/wiki/Pituitary_gland',
+                imageUrl: 'Isolated_organs_images/pituitary_gland.png',
                 text: 'The pituitary gland is a small structure that releases hormones controlling growth, metabolism, and other glands throughout the body.'
             },
             {
@@ -83,19 +73,62 @@ export class AnnotationManager {
                 position: { x: 3.57, y: -0.58, z: 3.88 },
                 target: { x: 0, y: 0, z: 0 },
                 markerPosition: { x: 1.18, y: 0.27, z: 0.95 },
-                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brain-anatomy.jpg',
-                imageCredit: 'Public Domain, Wikimedia Commons',
+                imageUrl: 'Isolated_organs_images/left_frontal_lobe.png?v=2',
                 text: 'The frontal lobe is involved in reasoning, planning, problem-solving, and personality.'
             },
             {
                 id: 7,
                 label: 'Right Frontal Lobe',
-                position: { x: 2.18, y: -1.48, z: 4.77 },
+                position: { x: 2.18, y: -0.58, z: 4.77 },
                 target: { x: 0, y: 0, z: 0 },
                 markerPosition: { x: 0.42, y: 0.27, z: 0.97 },
-                imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brain-anatomy.jpg',
-                imageCredit: 'Public Domain, Wikimedia Commons',
+                imageUrl: 'Isolated_organs_images/right_frontal_lobe.png?v=2',
                 text: 'The frontal lobe is involved in reasoning, planning, problem-solving, and personality.'
+            },
+            {
+                id: 8,
+                label: 'Left Temporal Lobe',
+                position: { x: 5.85, y: 0.77, z: -1.76 },
+                target: { x: 0, y: 0, z: 0 },
+                markerPosition: { x: 1.0, y: -0.19, z: -0.53 },
+                imageUrl: 'Isolated_organs_images/left_temporal_lobe.png',
+                text: 'The temporal lobe is involved in hearing, memory, and understanding language.'
+            },
+            {
+                id: 9,
+                label: 'Right Temporal Lobe',
+                position: { x: -2.20, y: -0.79, z: 4.73 },
+                target: { x: 0, y: 0, z: 0 },
+                markerPosition: { x: -0.57, y: -0.23, z: 0.98 },
+                imageUrl: 'Isolated_organs_images/right_temporal_lobe.png',
+                text: 'The temporal lobe is involved in hearing, memory, and understanding language.'
+            },
+            {
+                id: 10,
+                label: 'Left Parietal Lobe',
+                position: { x: 5.85, y: 0.77, z: -1.76 },
+                target: { x: 0, y: 0, z: 0 },
+                markerPosition: { x: 0.93, y: 0.55, z: -0.81 },
+                imageUrl: 'Isolated_organs_images/left_parietal_lobe.png',
+                text: 'The parietal lobe processes sensory information like touch, temperature, and pain, and helps with spatial awareness.'
+            },
+            {
+                id: 11,
+                label: 'Right Parietal Lobe',
+                position: { x: -4.18, y: -0.57, z: 4.49 },
+                target: { x: 0, y: 0, z: 0 },
+                markerPosition: { x: -1.12, y: 0.43, z: 0.57 },
+                imageUrl: 'Isolated_organs_images/right_parietal_lobe.png',
+                text: 'The parietal lobe processes sensory information like touch, temperature, and pain, and helps with spatial awareness.'
+            },
+            {
+                id: 12,
+                label: 'Occipital Lobe',
+                position: { x: -1.60, y: 0.31, z: -2.21 },
+                target: { x: 0.24, y: -0.01, z: -0.23 },
+                markerPosition: { x: -1.17, y: -0.15, z: -0.97 },
+                imageUrl: 'Isolated_organs_images/occipital_lobe_rear.png',
+                text: 'The occipital lobe is located at the back of the brain and is primarily responsible for processing visual information.'
             }
         ];
     }
@@ -132,14 +165,14 @@ export class AnnotationManager {
         style.textContent = `
             #annotation-panel {
                 position: fixed;
-                top: 50%;
+                top: 20px;
                 right: 20px;
-                transform: translateY(-50%);
+                transform: none;
                 background: rgba(20, 24, 38, 0.95);
                 border-radius: 10px;
                 padding: 0;
                 width: 300px;
-                max-height: 70vh;
+                max-height: 80vh;
                 font-family: sans-serif;
                 color: #eee;
                 z-index: 1000;
@@ -148,8 +181,8 @@ export class AnnotationManager {
             }
             #annotation-image {
                 width: 100%;
-                max-height: 160px;
-                object-fit: cover;
+                max-height: 250px;
+                object-fit: contain;
                 display: block;
             }
             #annotation-text {
@@ -272,7 +305,7 @@ export class AnnotationManager {
 
             el.addEventListener('click', () => {
                 if (this.textBox) {
-                    this.textBox.innerHTML = `<span class="annotation-title">${ann.label}</span>${ann.text}`;
+                    this.textBox.innerHTML = `<span class="annotation-title">${ann.id}. ${ann.label}</span>${ann.text}`;
                     this.textBox.style.display = 'block';
                 }
                 if (this.imageEl) {
@@ -300,6 +333,7 @@ export class AnnotationManager {
                         this.learnMoreEl.style.display = 'none';
                     }
                 }
+                this.setActiveMarker(ann.id);
                 this.goToAnnotation(ann.id);
             });
 
@@ -331,6 +365,27 @@ export class AnnotationManager {
         this.forceHidden = faded;
     }
 
+    setActiveMarker(id) {
+        this.activeAnnotationId = id;
+        this.markers.forEach((markerObject, i) => {
+            const ann = this.annotations[i];
+            const el = markerObject.element;
+            if (ann.id === id) {
+                el.style.background = 'rgba(74, 158, 255, 1)';
+                el.style.opacity = '1';
+                el.style.transform = 'scale(1.4)';
+                el.style.zIndex = '10';
+                el.style.boxShadow = '0 0 14px rgba(74, 158, 255, 0.9)';
+            } else {
+                el.style.background = 'rgba(30, 30, 35, 0.55)';
+                el.style.opacity = '0.5';
+                el.style.transform = 'scale(1)';
+                el.style.zIndex = '1';
+                el.style.boxShadow = '0 0 6px rgba(0, 0, 0, 0.5)';
+            }
+        });
+    }
+
     /**
      * Call every frame (from main.js's animate loop) to fade markers that are
      * on the far side of the brain, facing away from the camera - so they
@@ -340,7 +395,7 @@ export class AnnotationManager {
      * @param {THREE.Camera} camera
      */
     updateMarkerVisibility(camera) {
-        if (this.forceHidden || this.tourActive) return; // tumble/tour modes control opacity themselves
+        if (this.forceHidden || this.tourActive || this.activeAnnotationId !== null) return;
 
         const modelWorldPos = new THREE.Vector3();
         this.brainModel.getWorldPosition(modelWorldPos);
@@ -391,9 +446,10 @@ export class AnnotationManager {
         this.goToAnnotation(ann.id, flightDuration);
 
         if (this.textBox) {
-            this.textBox.innerHTML = `<span class="annotation-title">${ann.label}</span>${ann.text}`;
+            this.textBox.innerHTML = `<span class="annotation-title">${ann.id}. ${ann.label}</span>${ann.text}`;
             this.textBox.style.display = 'block';
         }
+        this.setActiveMarker(ann.id);
         if (this.imageEl) {
             if (ann.imageUrl) {
                 this.imageEl.src = ann.imageUrl;

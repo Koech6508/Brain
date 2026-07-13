@@ -65,6 +65,7 @@ export class UIController {
         this.elements.showGridXZ = document.getElementById('show-grid-xz');
         this.elements.showGridYZ = document.getElementById('show-grid-yz');
         this.elements.autoRotate = document.getElementById('auto-rotate');
+        this.elements.guidedTour = document.getElementById('guided-tour');
         this.elements.showWireframe = document.getElementById('show-wireframe');
         this.elements.showBoundingBox = document.getElementById('show-bounding-box');
         
